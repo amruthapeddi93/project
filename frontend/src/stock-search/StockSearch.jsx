@@ -2,7 +2,6 @@
 import { useState } from 'react';
 import './StockSearch.css';
 import HistoricalData from '../historical-data/HistoricalData';
-import NewsAgent from "../news-agent/NewsAgent";
 function StockSearch() {
 
   const [query, setQuery] = useState('');
@@ -23,23 +22,34 @@ function StockSearch() {
   const [financialError, setFinancialError] = useState('');
 
   // Convert Alpha Vantage symbol to Yahoo Finance ticker
-  const getYahooTicker = (company) => {
+  
+const getYahooTicker = (company) => {
+  const symbol = company.symbol.toUpperCase();
 
-    const symbol = company.symbol;
-
-    if (
-      company.region === 'India/Bombay' &&
-      symbol.endsWith('.BSE')
-    ) {
-      return symbol.replace('.BSE', '.NS');
+  if (company.region === "India/Bombay") {
+    // Use NSE ticker for Infosys to retrieve full history.
+    if (symbol === "INFY.BSE" || symbol === "INFY") {
+      return "INFY.NS";
     }
 
-    if (company.region === 'United States') {
+    if (symbol.endsWith(".BSE")) {
+      return symbol.replace(".BSE", ".BO");
+    }
+
+    if (symbol.endsWith(".NS") || symbol.endsWith(".BO")) {
       return symbol;
     }
 
-    return null;
-  };
+    return `${symbol}.NS`;
+  }
+
+  if (company.region === "United States") {
+    return symbol;
+  }
+
+  return null;
+};
+
 
   // Search companies
   const handleSearch = async (e) => {
@@ -94,7 +104,9 @@ function StockSearch() {
   const handleCompanySelect = async (company) => {
 
     const yahooTicker = getYahooTicker(company);
-
+    console.log("Original symbol:", company.symbol);
+    console.log("Company region:", company.region);
+    console.log("Yahoo ticker:", yahooTicker);
     if (!yahooTicker) {
       return;
     }
@@ -152,7 +164,7 @@ function StockSearch() {
     try {
 
       const response = await fetch(
-        `http://127.0.0.1:8000/financials/${encodeURIComponent(yahooTicker)}`
+        `http://127.0.0.1:8000/financials/${encodeURIComponent(company.symbol)}`
       );
 
       const data = await response.json();
@@ -222,14 +234,6 @@ function StockSearch() {
   // Display historical and financial information
   
 if (selectedCompany) {
-  const newsSymbol = selectedCompany.symbol.replace(/\.(BSE|NS|BO)$/i, "");
-
-  const newsMarket =
-    selectedCompany.exchange === "India - NSE" ||
-    selectedCompany.exchange === "India/Bombay"
-      ? "india"
-      : "us";
-
   return (
     <>
       <HistoricalData
@@ -244,8 +248,6 @@ if (selectedCompany) {
         financialError={financialError}
         onBack={handleBack}
       />
-
-      <NewsAgent symbol={newsSymbol} market={newsMarket} />
     </>
   );
 }
