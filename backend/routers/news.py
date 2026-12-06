@@ -2,6 +2,7 @@ import logging
 import re
 
 from fastapi import APIRouter, HTTPException, Query
+
 from services.groq_service import analyze_news
 from services.marketaux_service import fetch_stock_news
 

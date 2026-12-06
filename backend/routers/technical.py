@@ -1,6 +1,7 @@
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Query
+
 from technical_indicators import (
     calculate_technical_indicators,
     interpret_technical_indicators,

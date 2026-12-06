@@ -1,5 +1,6 @@
-from company_financials import get_company_financial_information
 from fastapi import APIRouter, HTTPException
+
+from company_financials import get_company_financial_information
 from schemas.risk_schema import RiskAnalysisRequest, RiskAnalysisResponse
 from services.risk_agent.analysis import analyze_stock_risk
 from services.risk_agent.explainer import explain_risk_report
