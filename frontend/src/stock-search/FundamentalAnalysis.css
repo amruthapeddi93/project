@@ -1,0 +1,403 @@
+.fundamental-analysis-container {
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px;
+  color: var(--text);
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(160deg, #f8fafc 0%, #eef2ff 100%);
+  border-radius: 20px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.fundamental-analysis-container *,
+.fundamental-analysis-container *::before,
+.fundamental-analysis-container *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Header ---------- */
+
+.fundamental-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.fundamental-header h2 {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 8px 0 12px;
+  color: var(--text);
+}
+
+.fundamental-header p {
+  display: inline-block;
+  margin: 0 0 24px;
+  padding: 6px 14px;
+  background: #e0e7ff;
+  color: var(--primary);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ---------- Back button ---------- */
+
+.fundamental-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fundamental-back-button:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  transform: translateX(-3px);
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+}
+
+/* ---------- Loading & error ---------- */
+
+.fundamental-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px;
+  margin: 20px 0;
+  background: var(--surface);
+  border: 1px dashed #c7d2fe;
+  border-radius: 14px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.fundamental-loading::before {
+  content: '';
+  width: 20px;
+  height: 20px;
+  border: 3px solid #c7d2fe;
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: fundamental-spin 0.8s linear infinite;
+}
+
+@keyframes fundamental-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fundamental-error {
+  padding: 18px 22px;
+  margin: 20px 0;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-left: 5px solid #dc2626;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.fundamental-error h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.fundamental-error p {
+  margin: 0 0 14px;
+}
+
+.fundamental-error button {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #dc2626;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fundamental-error button:hover {
+  background: #b91c1c;
+  box-shadow: 0 6px 14px rgba(220, 38, 38, 0.3);
+}
+
+/* ---------- Results ---------- */
+
+.fundamental-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 22px;
+  margin: 20px 0 36px;
+  align-items: start;
+}
+
+.fundamental-section {
+  position: relative;
+  min-width: 0; /* lets wide tables scroll inside the card instead of stretching it */
+  padding: 26px 26px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.fundamental-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899);
+}
+
+/* Tables, peers and the written report take the full row */
+.fundamental-section--wide,
+.fundamental-section:last-child {
+  grid-column: 1 / -1;
+}
+
+.fundamental-section > h3 {
+  margin: 0 0 18px;
+  padding-left: 14px;
+  border-left: 4px solid var(--primary);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.fundamental-section > span {
+  display: block;
+  max-width: 90ch;
+  margin-bottom: 12px;
+  line-height: 1.75;
+  color: var(--text);
+}
+
+/* ---------- Data rows (key / value) ---------- */
+
+.fundamental-object {
+  display: flex;
+  flex-direction: column;
+}
+
+.fundamental-data-row {
+  display: grid;
+  grid-template-columns: minmax(130px, 220px) 1fr;
+  gap: 4px 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.fundamental-data-row:last-child {
+  border-bottom: none;
+}
+
+.fundamental-data-row > strong {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.fundamental-data-row > div {
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rows whose value is a nested object or a table: label sits above it */
+.fundamental-data-row:has(> div > .fundamental-object),
+.fundamental-data-row:has(> div > .fundamental-table-wrap) {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+/* Nested objects: light indent so depth is easy to follow */
+.fundamental-data-row .fundamental-object {
+  padding-left: 12px;
+  border-left: 2px solid #e0e7ff;
+}
+
+/* Nested rows read like a small list: label left, value right */
+.fundamental-data-row .fundamental-data-row {
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.fundamental-data-row .fundamental-data-row > div {
+  text-align: right;
+}
+
+/* ---------- Arrays ---------- */
+
+.fundamental-array {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.fundamental-array-item {
+  padding: 14px 16px;
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #334155;
+  overflow-wrap: anywhere;
+}
+
+.fundamental-array-item > span {
+  display: block;
+  max-width: 80ch;
+}
+
+.fundamental-array-item .fundamental-data-row {
+  border-bottom-color: #e2e8f0;
+}
+
+/* ---------- Tables (history, peers) ---------- */
+
+.fundamental-table-wrap {
+  width: 100%;
+  margin-bottom: 12px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.fundamental-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fundamental-table th,
+.fundamental-table td {
+  padding: 11px 16px;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid #eef2f7;
+  background: var(--surface);
+}
+
+.fundamental-table thead th {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface-alt);
+  border-bottom: 2px solid #c7d2fe;
+}
+
+.fundamental-table tbody th {
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* First column stays visible when scrolling sideways */
+.fundamental-table th:first-child,
+.fundamental-table td:first-child {
+  position: sticky;
+  left: 0;
+  text-align: left;
+  border-right: 1px solid #eef2f7;
+}
+
+.fundamental-table tbody tr:last-child th,
+.fundamental-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.fundamental-table tbody tr:hover th,
+.fundamental-table tbody tr:hover td {
+  background: #eef2ff;
+}
+
+/* ---------- Focus & motion ---------- */
+
+.fundamental-back-button:focus-visible,
+.fundamental-error button:focus-visible {
+  outline: 3px solid #a5b4fc;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fundamental-analysis-container * {
+    transition: none !important;
+  }
+
+  .fundamental-loading::before {
+    animation-duration: 2.4s;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 960px) {
+  .fundamental-results {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .fundamental-analysis-container {
+    padding: 16px;
+    border-radius: 0;
+  }
+
+  .fundamental-section {
+    padding: 20px 16px 10px;
+  }
+
+  .fundamental-data-row {
+    grid-template-columns: 1fr;
+  }
+
+  .fundamental-table th,
+  .fundamental-table td {
+    padding: 9px 12px;
+  }
+}
